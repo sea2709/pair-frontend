@@ -1,0 +1,15 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3'
+import './index.css'
+import App from './App'
+
+const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <GoogleReCaptchaProvider reCaptchaKey={siteKey}>
+      <App />
+    </GoogleReCaptchaProvider>
+  </StrictMode>,
+)

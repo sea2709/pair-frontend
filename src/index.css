@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ── Design tokens ──────────────────────────────────────────
+   @theme inline = Tailwind generates utilities that reference
+   these CSS vars directly (no duplicate :root vars created).
+   bg-bg, text-ink, border-line, font-display, etc. all work. */
+@theme inline {
+  --color-bg:          var(--bg);
+  --color-surface:     var(--surface);
+  --color-paper:       var(--paper);
+  --color-ink:         var(--ink);
+  --color-ink-2:       var(--ink-2);
+  --color-muted:       var(--muted);
+  --color-accent:      var(--accent);
+  --color-line:        var(--line);
+  --color-line-strong: var(--line-strong);
+
+  /* Tailwind v4 font utilities use --font-* naming (not --font-family-*).
+     Inline actual values to avoid circular var() references. */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-ui:      "DM Sans", system-ui, sans-serif;
+}
+
+/* ── CSS custom properties (single source of truth) ──────── */
+:root {
+  --bg:          #f3ede2;
+  --surface:     #fbf7ee;
+  --paper:       #ffffff;
+  --ink:         #1a1614;
+  --ink-2:       #3d3833;
+  --muted:       #8a8275;
+  --line:        rgba(26, 22, 20, 0.12);
+  --line-strong: rgba(26, 22, 20, 0.28);
+  --accent:      #6b2737;
+
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-ui:      "DM Sans", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ── Base ───────────────────────────────────────────────────*/
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+#root { min-height: 100vh; }
+
+/* ── Placeholder editorial image ────────────────────────────
+   Uses --ph-tone set as inline style per element.
+   Cannot be expressed in Tailwind utilities. */
+.ph {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 9px,
+      color-mix(in oklab, var(--ph-tone) 70%, transparent) 9px 10px
+    ),
+    var(--ph-tone, #ddd5c5);
+  border: 0.5px solid var(--line);
+  overflow: hidden;
+}
+.ph .ph-tag {
+  position: absolute;
+  left: 10px; bottom: 10px; right: 10px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  mix-blend-mode: multiply;
+  opacity: 0.78;
+}
+.ph .ph-tag .price { color: var(--ink); }
+.ph .ph-id {
+  position: absolute;
+  top: 10px; left: 10px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--ink);
+  opacity: 0.55;
+}
+.ph-soft { background: var(--surface) !important; }
+
+/* ── Semantic typography helpers (used across many components) */
+@layer utilities {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .label {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+}
+
+/* ── Button component ────────────────────────────────────── */
+@layer components {
+  .btn {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 13px 22px;
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--surface);
+    transition: background 0.15s, transform 0.15s;
+
+    &:hover:not(:disabled) { background: #000; }
+    &:active { transform: translateY(1px); }
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    &.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 0.5px solid var(--ink);
+      &:hover:not(:disabled) { background: var(--ink); color: var(--surface); }
+    }
+    &.subtle {
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 0;
+      letter-spacing: 0.1em;
+      border-bottom: 0.5px solid var(--ink);
+    }
+    &.added-btn {
+      background: transparent !important;
+      color: var(--ink) !important;
+      outline: 0.5px solid var(--ink);
+      outline-offset: -1px;
+    }
+  }
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+.pulse { animation: pulse 1.5s ease-in-out infinite; }
+
+@keyframes scan {
+  0%   { left: -40%; }
+  100% { left: 140%; }
+}
